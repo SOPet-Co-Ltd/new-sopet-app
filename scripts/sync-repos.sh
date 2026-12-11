@@ -39,7 +39,7 @@ sync_one() {
 
 sync_one sopet-backend https://github.com/SOPet-Co-Ltd/new-sopet-backend.git
 sync_one sopet-storefront https://github.com/SOPet-Co-Ltd/new-sopet-storefront.git
-sync_one sopet-admin https://github.com/BlackBoxBanner/new-sopet-admin.git
+sync_one sopet-admin https://github.com/SOPet-Co-Ltd/new-sopet-admin.git
 
 if [[ "$failures" -gt 0 ]]; then
   echo ""
