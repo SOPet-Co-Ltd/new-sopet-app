@@ -1,0 +1,19 @@
+{
+  "name": "sopet",
+  "private": true,
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "sopet-backend",
+    "sopet-storefront",
+    "sopet-admin"
+  ],
+  "scripts": {
+    "preinstall": "node scripts/guard-root-install.mjs",
+    "dev": "turbo run dev",
+    "repos:sync": "sh scripts/sync-repos.sh",
+    "repos:pull": "git pull && yarn repos:sync"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.14"
+  }
+}

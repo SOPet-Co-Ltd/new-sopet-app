@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# After a successful root pull that merged changes, refresh app repos on origin/main.
+root="$(git rev-parse --show-toplevel)"
+if [ -x "$root/scripts/sync-repos.sh" ]; then
+  sh "$root/scripts/sync-repos.sh"
+fi
