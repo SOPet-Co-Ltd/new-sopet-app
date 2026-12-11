@@ -2,11 +2,17 @@
   "name": "sopet",
   "private": true,
   "packageManager": "yarn@1.22.22",
-  "workspaces": [
-    "sopet-backend",
-    "sopet-storefront",
-    "sopet-admin"
-  ],
+  "workspaces": {
+    "packages": [
+      "sopet-backend",
+      "sopet-storefront",
+      "sopet-admin"
+    ],
+    "nohoist": [
+      "**/prettier",
+      "**/prettier/**"
+    ]
+  },
   "scripts": {
     "preinstall": "node scripts/guard-root-install.mjs",
     "dev": "turbo run dev",
