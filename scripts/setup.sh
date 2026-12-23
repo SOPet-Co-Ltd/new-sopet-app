@@ -16,4 +16,4 @@ echo "Registered git hooks at .githooks"
 sh "$ROOT/scripts/sync-repos.sh"
 
 echo ""
-echo "Setup done. Install turbo at the root once (if needed), then: yarn dev"
+echo "Setup done. From this root run: yarn install:apps && yarn dev"

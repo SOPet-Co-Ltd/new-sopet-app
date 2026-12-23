@@ -8,13 +8,13 @@ if (!pkg.workspaces) {
   process.exit(0);
 }
 
-console.error(`Do not install dependencies from the app root.
-Each app keeps its own lockfile. Install inside the app you changed:
+console.error(`Do not run yarn install at the app root while workspaces are enabled.
+Each app keeps its own lockfile. Install dependencies with:
 
-  cd sopet-backend && yarn install
-  cd sopet-storefront && yarn install
-  cd sopet-admin && yarn install
+  yarn install:apps
 
-Start all three with: yarn dev
+That script installs sopet-backend, sopet-storefront, sopet-admin (and admin MCP) without hoisting app packages into the root node_modules.
+
+Start all three dev servers with: yarn dev
 `);
 process.exit(1);

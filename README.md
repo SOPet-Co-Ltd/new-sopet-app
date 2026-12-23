@@ -33,17 +33,15 @@ After `git pull` at the root, if new root commits were merged, the `post-merge` 
 ## Dependencies
 
 - Node.js 22+, Yarn 1.22+
-- Install **turbo** at this root only once (before `workspaces` blocks `yarn install` at root, use the committed lockfile flow documented in `scripts/guard-root-install.mjs`)
-
-Install dependencies **inside each app** you work on:
+- After clone or when lockfiles change, install **all app dependencies** from this root:
 
 ```bash
-cd sopet-backend && yarn install
-cd sopet-storefront && yarn install
-cd sopet-admin && yarn install
+yarn install:apps
 ```
 
-Do not run `yarn install` at the app root (guard script blocks it to keep per-app lockfiles).
+`install:apps` temporarily disables Yarn workspaces so each app installs into its own `node_modules` (no duplicate `typeorm` / `graphql` at the root). Turbo is installed at the root only.
+
+Do **not** run `yarn install` at this root (`preinstall` blocks it). Do **not** run `yarn install` inside `sopet-backend`, `sopet-storefront`, or `sopet-admin` while the parent `package.json` still declares workspaces — use `yarn install:apps` instead. Single-repo CI clones (backend or storefront only) are unchanged.
 
 ## Ports
 
